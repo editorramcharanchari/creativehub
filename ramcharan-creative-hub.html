@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Ramcharan Chari – Creative Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dark: #8B6914;
+    --black: #060608;
+    --dark1: #0D0D10;
+    --dark2: #141418;
+    --dark3: #1C1C22;
+    --dark4: #242430;
+    --text-primary: #F2EDE4;
+    --text-secondary: #A8A090;
+    --text-muted: #5A5550;
+    --accent-red: #E84040;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: #000;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── PHONE SHELL ── */
+  .phone-shell {
+    width: 390px;
+    height: 844px;
+    background: var(--black);
+    border-radius: 48px;
+    border: 2px solid #2a2a2a;
+    box-shadow:
+      0 0 0 8px #111,
+      0 0 0 10px #1a1a1a,
+      0 40px 80px rgba(0,0,0,0.9),
+      0 0 60px rgba(201,168,76,0.08);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    background: var(--black);
+    padding: 12px 28px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+    z-index: 10;
+  }
+  .status-bar .notch {
+    width: 120px; height: 24px;
+    background: #000;
+    border-radius: 0 0 20px 20px;
+    position: absolute;
+    left: 50%; transform: translateX(-50%);
+    top: 0;
+  }
+  .status-icons { display: flex; gap: 6px; align-items: center; font-size: 12px; }
+
+  /* ── SCREENS ── */
+  .screen {
+    flex: 1;
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+  }
+  .screen.active { display: flex; }
+
+  /* ═══════════════════════════
+     LOGIN SCREEN
+  ═══════════════════════════ */
+  #loginScreen {
+    background: var(--dark1);
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .login-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(201,168,76,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(201,168,76,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .login-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .login-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 28px 24px;
+    overflow-y: auto;
+  }
+
+  .login-logo-wrap {
+    width: 90px; height: 90px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, var(--dark3), var(--dark4));
+    border: 1.5px solid var(--gold-dark);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+    box-shadow: 0 0 30px rgba(201,168,76,0.2), 0 8px 24px rgba(0,0,0,0.5);
+    animation: pulse-logo 3s ease-in-out infinite;
+  }
+  @keyframes pulse-logo {
+    0%,100% { box-shadow: 0 0 30px rgba(201,168,76,0.2), 0 8px 24px rgba(0,0,0,0.5); }
+    50% { box-shadow: 0 0 50px rgba(201,168,76,0.4), 0 8px 24px rgba(0,0,0,0.5); }
+  }
+  .login-logo-wrap i { font-size: 36px; color: var(--gold); }
+
+  .login-title {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .login-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .photo-upload-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+    cursor: pointer;
+  }
+  .photo-upload-circle {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 2px dashed var(--gold-dark);
+    display: flex; align-items: center; justify-content: center;
+    background: var(--dark3);
+    overflow: hidden;
+    transition: border-color 0.3s;
+    position: relative;
+  }
+  .photo-upload-circle:hover { border-color: var(--gold); }
+  .photo-upload-circle i { font-size: 24px; color: var(--text-muted); }
+  .photo-upload-circle img { width: 100%; height: 100%; object-fit: cover; display: none; }
+  .photo-upload-label { font-size: 11px; color: var(--text-muted); margin-top: 8px; letter-spacing: 0.5px; }
+  #photoInput { display: none; }
+
+  .form-group {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .form-group input {
+    width: 100%;
+    background: var(--dark3);
+    border: 1.5px solid var(--dark4);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .form-group input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+  }
+  .form-group input::placeholder { color: var(--text-muted); }
+
+  .btn-continue {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+    background-size: 200% 100%;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    color: #000;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background-position 0.4s, transform 0.15s, box-shadow 0.3s;
+    margin-top: 8px;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+  .btn-continue:hover { background-position: 100% 0; box-shadow: 0 6px 28px rgba(201,168,76,0.5); }
+  .btn-continue:active { transform: scale(0.98); }
+
+  .login-footer {
+    margin-top: 24px;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .login-footer span { color: var(--gold); }
+
+  /* ═══════════════════════════
+     MAIN APP SCREEN
+  ═══════════════════════════ */
+  #mainScreen {
+    background: var(--dark1);
+  }
+
+  .app-header {
+    background: var(--black);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    flex-shrink: 0;
+    z-index: 5;
+  }
+  .app-header-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+  .app-header-logo span { color: var(--text-secondary); font-weight: 400; font-size: 12px; display: block; letter-spacing: 2px; }
+  .header-actions { display: flex; gap: 18px; }
+  .header-actions i { font-size: 18px; color: var(--text-secondary); cursor: pointer; }
+  .header-actions i:hover { color: var(--gold); }
+
+  .feed {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 80px;
+    scroll-behavior: smooth;
+  }
+  .feed::-webkit-scrollbar { display: none; }
+
+  /* ─ Profile Header ─ */
+  .profile-header {
+    background: linear-gradient(180deg, var(--dark2) 0%, var(--dark1) 100%);
+    padding: 24px 20px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12), transparent 70%);
+  }
+  .profile-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .profile-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .profile-avatar {
+    width: 78px; height: 78px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: linear-gradient(var(--dark2), var(--dark2)) padding-box,
+                linear-gradient(135deg, var(--gold), var(--gold-dark)) border-box;
+    object-fit: cover;
+    background-color: var(--dark3);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #headerAvatar {
+    width: 78px; height: 78px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid var(--gold);
+    box-shadow: 0 0 20px rgba(201,168,76,0.3);
+  }
+  .profile-badge {
+    position: absolute;
+    bottom: 2px; right: 2px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--black);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .profile-badge i { font-size: 9px; color: #000; }
+
+  .profile-info { flex: 1; }
+  .profile-name {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+  .profile-handle {
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  .profile-bio {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .profile-socials { display: flex; gap: 10px; }
+  .social-btn {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .social-btn.instagram { background: linear-gradient(135deg, #f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; }
+  .social-btn.facebook { background: #1877F2; color: #fff; }
+  .social-btn:hover { transform: scale(1.1); box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+
+  .profile-stats {
+    display: flex;
+    gap: 0;
+    margin-top: 16px;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .stat {
+    flex: 1;
+    padding: 10px 8px;
+    text-align: center;
+    background: var(--dark3);
+    transition: background 0.2s;
+  }
+  .stat:not(:last-child) { border-right: 1px solid rgba(201,168,76,0.15); }
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+  .stat-label { font-size: 10px; color: var(--text-muted); letter-spacing: 0.5px; margin-top: 2px; }
+
+  /* Section Divider */
+  .section-label {
+    padding: 14px 20px 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .section-line { flex: 1; height: 1px; background: rgba(201,168,76,0.15); }
+
+  /* ─ Stories Row ─ */
+  .stories-row {
+    display: flex;
+    gap: 12px;
+    padding: 8px 20px 12px;
+    overflow-x: auto;
+  }
+  .stories-row::-webkit-scrollbar { display: none; }
+  .story-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .story-ring {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+    padding: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .story-ring-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--dark1);
+    background: var(--dark4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .story-name { font-size: 10px; color: var(--text-secondary); white-space: nowrap; }
+
+  /* ─ Posts ─ */
+  .post {
+    background: var(--dark2);
+    margin-bottom: 2px;
+    overflow: hidden;
+  }
+  .post-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .post-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--dark3);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .post-meta { flex: 1; }
+  .post-user { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .post-location { font-size: 11px; color: var(--text-muted); }
+  .post-more { font-size: 18px; color: var(--text-muted); cursor: pointer; }
+
+  .post-media {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: var(--dark3);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .post-media-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .post-placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px;
+  }
+  .post-placeholder i { font-size: 40px; color: var(--gold-dark); opacity: 0.5; }
+  .post-placeholder span { font-size: 12px; color: var(--text-muted); letter-spacing: 1px; }
+
+  .post-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex; align-items: flex-end;
+    padding: 16px;
+  }
+  .post-media:hover .post-overlay { opacity: 1; }
+
+  /* Cinematic gradient overlays for variety */
+  .post-1 .post-placeholder { background: linear-gradient(135deg, #0a0a0f, #161620); }
+  .post-1 .post-placeholder::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 70%, rgba(201,168,76,0.15), transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(180,100,255,0.08), transparent 50%);
+  }
+  .post-2 .post-placeholder { background: linear-gradient(135deg, #0d0a10, #1a1028); }
+  .post-2 .post-placeholder::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.12), transparent 70%);
+  }
+  .post-3 .post-placeholder { background: linear-gradient(135deg, #080d10, #101820); }
+  .post-3 .post-placeholder::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 30%, rgba(0,180,255,0.08), transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.12), transparent 50%);
+  }
+
+  .post-actions {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    gap: 14px;
+  }
+  .action-btn {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s, transform 0.15s;
+    background: none; border: none;
+    font-family: 'Outfit', sans-serif;
+  }
+  .action-btn i { font-size: 20px; }
+  .action-btn:hover { color: var(--text-primary); }
+  .action-btn:active { transform: scale(0.92); }
+  .action-btn.liked i { color: var(--accent-red); }
+  .action-btn.liked { color: var(--accent-red); }
+  .actions-spacer { flex: 1; }
+  .action-btn.save i { font-size: 20px; }
+
+  .post-likes {
+    padding: 0 16px 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .post-caption {
+    padding: 2px 16px 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .post-caption strong { color: var(--text-primary); font-weight: 600; }
+  .post-caption .tag { color: var(--gold); }
+
+  /* Comments */
+  .comments-preview {
+    padding: 0 16px 6px;
+  }
+  .comment-item {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    align-items: flex-start;
+  }
+  .comment-avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--dark4);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    border: 1px solid var(--dark4);
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .comment-text { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+  .comment-text strong { color: var(--text-primary); font-weight: 600; }
+
+  .comment-input-row {
+    display: flex;
+    align-items: center;
+    padding: 6px 16px 12px;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    margin-top: 4px;
+  }
+  .comment-avatar-sm {
+    width: 28px; height: 28px; border-radius: 50%;
+    flex-shrink: 0; overflow: hidden;
+  }
+  #commentUserAvatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: var(--dark4); }
+  .comment-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    color: var(--text-secondary);
+    placeholder: 'Add a comment...';
+  }
+  .comment-input::placeholder { color: var(--text-muted); }
+  .comment-send {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+    cursor: pointer;
+    background: none; border: none;
+    font-family: 'Outfit', sans-serif;
+  }
+  .post-time {
+    padding: 0 16px 12px;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* ─ Float CTA Button ─ */
+  .float-cta {
+    position: fixed;
+    bottom: 90px; right: 20px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    display: flex; align-items: center; gap: 8px;
+    color: #000;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4), 0 8px 30px rgba(0,0,0,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 50;
+    animation: float-btn 2.5s ease-in-out infinite;
+  }
+  @keyframes float-btn {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .float-cta:hover { transform: scale(1.05) translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.6); }
+  .float-cta:active { transform: scale(0.97); }
+  .float-cta i { font-size: 14px; }
+
+  /* ─ Bottom Nav ─ */
+  .bottom-nav {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(6,6,8,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    display: flex;
+    padding: 10px 0 20px;
+    z-index: 40;
+    flex-shrink: 0;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: color 0.2s;
+    color: var(--text-muted);
+    padding: 4px 0;
+  }
+  .nav-item i { font-size: 20px; }
+  .nav-item span { font-size: 9px; letter-spacing: 0.5px; font-weight: 500; }
+  .nav-item.active { color: var(--gold); }
+  .nav-item:hover { color: var(--text-primary); }
+  .nav-dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--gold);
+    position: absolute; bottom: 56px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .nav-item.active .nav-dot { opacity: 1; }
+
+  /* ─ Chat Box ─ */
+  .chat-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 60;
+    display: none;
+    align-items: flex-end;
+    animation: fade-in 0.2s ease;
+  }
+  .chat-overlay.open { display: flex; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+  .chat-box {
+    width: 100%;
+    background: var(--dark2);
+    border-radius: 24px 24px 0 0;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 0;
+    animation: slide-up 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-height: 72%;
+    display: flex; flex-direction: column;
+  }
+  @keyframes slide-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .chat-handle {
+    width: 40px; height: 4px;
+    background: var(--dark4);
+    border-radius: 2px;
+    margin: 12px auto 0;
+  }
+  .chat-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    gap: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .chat-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    border: 2px solid var(--gold);
+    overflow: hidden;
+  }
+  .chat-name { font-size: 14px; font-weight: 600; }
+  .chat-status { font-size: 11px; color: #4CAF50; display: flex; align-items: center; gap: 4px; }
+  .chat-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #4CAF50; }
+  .chat-close {
+    margin-left: auto;
+    font-size: 20px; color: var(--text-muted);
+    cursor: pointer; background: none; border: none;
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .chat-messages::-webkit-scrollbar { display: none; }
+
+  .msg {
+    max-width: 78%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .msg.received {
+    background: var(--dark3);
+    border-bottom-left-radius: 4px;
+    color: var(--text-primary);
+    align-self: flex-start;
+  }
+  .msg.sent {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border-bottom-right-radius: 4px;
+    color: #000;
+    align-self: flex-end;
+    font-weight: 500;
+  }
+  .msg-time { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .msg-time.right { text-align: right; }
+
+  .chat-input-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px 20px;
+    gap: 10px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+  .chat-input {
+    flex: 1;
+    background: var(--dark3);
+    border: 1.5px solid var(--dark4);
+    border-radius: 24px;
+    padding: 10px 16px;
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .chat-input:focus { border-color: var(--gold); }
+  .chat-input::placeholder { color: var(--text-muted); }
+  .chat-send {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px rgba(201,168,76,0.3);
+    flex-shrink: 0;
+  }
+  .chat-send i { font-size: 14px; color: #000; }
+  .chat-send:active { transform: scale(0.92); }
+
+  /* ─ Profile Tab ─ */
+  #profileTab {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+  }
+  #profileTab.visible { display: flex; }
+  .profile-tab-hero {
+    background: linear-gradient(180deg, var(--dark2), var(--dark1));
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .profile-tab-avatar {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    object-fit: cover;
+    box-shadow: 0 0 30px rgba(201,168,76,0.3);
+    background: var(--dark3);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #profileTabImg { width: 90px; height: 90px; object-fit: cover; border-radius: 50%; }
+  .profile-tab-name { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700; color: var(--text-primary); }
+  .profile-tab-handle { font-size: 13px; color: var(--gold); }
+  .profile-tab-bio { font-size: 13px; color: var(--text-secondary); text-align: center; line-height: 1.6; }
+
+  .services-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; padding: 16px;
+  }
+  .service-card {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    display: flex; flex-direction: column; gap: 8px;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .service-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .service-card i { font-size: 24px; color: var(--gold); }
+  .service-card h4 { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .service-card p { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+  .skills-row {
+    padding: 0 16px 16px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .skill-chip {
+    background: var(--dark4);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+
+  /* Toast */
+  .toast {
+    position: absolute;
+    top: 80px; left: 50%; transform: translateX(-50%);
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 12px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Scrollbar */
+  .feed::-webkit-scrollbar, #profileTab::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<div class="phone-shell">
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div class="notch"></div>
+    <span style="padding-left:4px">9:41</span>
+    <div class="status-icons">
+      <i class="fas fa-signal" style="font-size:11px"></i>
+      <i class="fas fa-wifi" style="font-size:11px"></i>
+      <i class="fas fa-battery-three-quarters" style="font-size:11px"></i>
+    </div>
+  </div>
+
+  <!-- ══════════ LOGIN SCREEN ══════════ -->
+  <div id="loginScreen" class="screen active">
+    <div class="login-bg"></div>
+    <div class="login-grain"></div>
+    <div class="login-inner">
+
+      <div class="login-logo-wrap">
+        <i class="fas fa-film"></i>
+      </div>
+      <div class="login-title">CREATIVE HUB</div>
+      <div class="login-sub">By Ramcharan Chari</div>
+
+      <!-- Photo Upload -->
+      <div class="photo-upload-wrap" onclick="document.getElementById('photoInput').click()">
+        <div class="photo-upload-circle" id="uploadCircle">
+          <i class="fas fa-camera" id="uploadIcon"></i>
+          <img id="uploadPreview" alt="">
+        </div>
+        <span class="photo-upload-label">UPLOAD PROFILE PHOTO <span style="color:var(--text-muted)">(optional)</span></span>
+      </div>
+      <input type="file" id="photoInput" accept="image/*">
+
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="loginName" placeholder="Enter your name" required>
+      </div>
+      <div class="form-group">
+        <label>Your Location</label>
+        <input type="text" id="loginLocation" placeholder="City, Country" required>
+      </div>
+
+      <button class="btn-continue" onclick="handleLogin()">
+        ENTER THE HUB &nbsp;<i class="fas fa-arrow-right"></i>
+      </button>
+
+      <div class="login-footer">
+        A creative space by <span>Ramcharan Chari</span> · All rights reserved
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MAIN SCREEN ══════════ -->
+  <div id="mainScreen" class="screen">
+
+    <!-- App Header -->
+    <div class="app-header">
+      <div class="app-header-logo">
+        RC Creative Hub
+        <span>EDITOR · DESIGNER</span>
+      </div>
+      <div class="header-actions">
+        <i class="fas fa-search"></i>
+        <i class="fas fa-bell"></i>
+      </div>
+    </div>
+
+    <!-- Feed (scrollable) -->
+    <div class="feed" id="homeFeed">
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-top">
+          <div class="profile-avatar-wrap">
+            <img id="headerAvatar" src="https://ui-avatars.com/api/?name=RC&background=C9A84C&color=000&bold=true&size=200" alt="Profile">
+            <div class="profile-badge"><i class="fas fa-check"></i></div>
+          </div>
+          <div class="profile-info">
+            <div class="profile-name">Ramcharan Chari</div>
+            <div class="profile-handle">@ramcharanchari.edit</div>
+            <div class="profile-bio">✦ Video Editor &amp; Creative Designer<br>✦ Reels · Fan Edits · Motion Design</div>
+            <div class="profile-socials">
+              <a class="social-btn instagram" href="#" onclick="showToast('Instagram – @ramcharanchari.edit'); return false;">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a class="social-btn facebook" href="#" onclick="showToast('Facebook – Ramcharan Chari'); return false;">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="stat"><div class="stat-num">48</div><div class="stat-label">Posts</div></div>
+          <div class="stat"><div class="stat-num">1.2K</div><div class="stat-label">Followers</div></div>
+          <div class="stat"><div class="stat-num">390</div><div class="stat-label">Following</div></div>
+        </div>
+      </div>
+
+      <!-- Stories -->
+      <div class="section-label">
+        <span>Stories</span><div class="section-line"></div>
+      </div>
+      <div class="stories-row">
+        <div class="story-item" onclick="showToast('Your Story')">
+          <div class="story-ring"><div class="story-ring-inner">➕</div></div>
+          <span class="story-name">Add Story</span>
+        </div>
+        <div class="story-item" onclick="showToast('Edit Reel #1')">
+          <div class="story-ring"><div class="story-ring-inner">🎬</div></div>
+          <span class="story-name">Edit Reel</span>
+        </div>
+        <div class="story-item" onclick="showToast('Behind the scenes')">
+          <div class="story-ring"><div class="story-ring-inner">✨</div></div>
+          <span class="story-name">BTS</span>
+        </div>
+        <div class="story-item" onclick="showToast('Giveaway is LIVE!')">
+          <div class="story-ring"><div class="story-ring-inner">🎁</div></div>
+          <span class="story-name">Giveaway</span>
+        </div>
+        <div class="story-item" onclick="showToast('Tutorial coming soon')">
+          <div class="story-ring"><div class="story-ring-inner">🎓</div></div>
+          <span class="story-name">Tutorial</span>
+        </div>
+      </div>
+
+      <!-- POST 1 -->
+      <div class="post" id="post1">
+        <div class="post-header">
+          <div class="post-avatar" style="border-color:var(--gold)">
+            <img id="postAvatar1" src="https://ui-avatars.com/api/?name=RC&background=C9A84C&color=000&bold=true&size=80" style="width:100%;height:100%;border-radius:50%;object-fit:cover" alt="">
+          </div>
+          <div class="post-meta">
+            <div class="post-user">ramcharanchari.edit</div>
+            <div class="post-location">Andhra Pradesh, India</div>
+          </div>
+          <i class="fas fa-ellipsis-h post-more"></i>
+        </div>
+        <div class="post-media post-1">
+          <div class="post-media-inner">
+            <div class="post-placeholder">
+              <i class="fas fa-photo-film"></i>
+              <span>CINEMATIC EDIT · 4K</span>
+            </div>
+          </div>
+          <div class="post-overlay">
+            <span style="font-size:11px;color:rgba(255,255,255,0.7);letter-spacing:1px">TAP TO VIEW</span>
+          </div>
+        </div>
+        <div class="post-actions">
+          <button class="action-btn" onclick="toggleLike(this,'likes1')">
+            <i class="far fa-heart"></i>
+          </button>
+          <span id="likes1" style="font-size:13px;color:var(--text-secondary)">2.4K</span>
+          <button class="action-btn" style="margin-left:4px" onclick="focusComment('commentInput1')">
+            <i class="far fa-comment"></i>
+          </button>
+          <button class="action-btn" onclick="showToast('Link copied! 🔗')">
+            <i class="far fa-paper-plane"></i>
+          </button>
+          <div class="actions-spacer"></div>
+          <button class="action-btn save" onclick="showToast('Saved ✓')">
+            <i class="far fa-bookmark"></i>
+          </button>
+        </div>
+        <div class="post-caption">
+          <strong>ramcharanchari.edit</strong>&nbsp; Premium fan edit drop 🎬✨ Every frame crafted with precision. DM for orders!
+          <span class="tag">#VideoEditing #FanEdit #Cinematic #CapCut #AftErEffects</span>
+        </div>
+        <div class="comments-preview">
+          <div class="comment-item">
+            <div class="comment-avatar">A</div>
+            <div class="comment-text"><strong>arjun.vibes</strong> bhai this edit is 🔥🔥🔥</div>
+          </div>
+          <div class="comment-item">
+            <div class="comment-avatar">S</div>
+            <div class="comment-text"><strong>sreya.lens</strong> Love the color grade on this one 😍</div>
+          </div>
+        </div>
+        <div class="comment-input-row">
+          <div class="comment-avatar-sm">
+            <img id="commentUserAvatar" src="https://ui-avatars.com/api/?name=U&background=242430&color=C9A84C&bold=true&size=50" alt="">
+          </div>
+          <input class="comment-input" id="commentInput1" placeholder="Add a comment…">
+          <button class="comment-send" onclick="sendComment('commentInput1','comments1')">Post</button>
+        </div>
+        <div class="post-time">2 HOURS AGO</div>
+      </div>
+
+      <!-- POST 2 -->
+      <div class="post" id="post2" style="margin-top:6px">
+        <div class="post-header">
+          <div class="post-avatar">
+            <img src="https://ui-avatars.com/api/?name=RC&background=C9A84C&color=000&bold=true&size=80" style="width:100%;height:100%;border-radius:50%;object-fit:cover" alt="">
+          </div>
+          <div class="post-meta">
+            <div class="post-user">ramcharanchari.edit</div>
+            <div class="post-location">Kinetic Typography Series</div>
+          </div>
+          <i class="fas fa-ellipsis-h post-more"></i>
+        </div>
+        <div class="post-media post-2">
+          <div class="post-media-inner">
+            <div class="post-placeholder">
+              <i class="fas fa-text-height"></i>
+              <span>KINETIC TYPOGRAPHY · REEL</span>
+            </div>
+          </div>
+          <div class="post-overlay">
+            <span style="font-size:11px;color:rgba(255,255,255,0.7);letter-spacing:1px">TAP TO VIEW</span>
+          </div>
+        </div>
+        <div class="post-actions">
+          <button class="action-btn" onclick="toggleLike(this,'likes2')">
+            <i class="far fa-heart"></i>
+          </button>
+          <span id="likes2" style="font-size:13px;color:var(--text-secondary)">1.8K</span>
+          <button class="action-btn" style="margin-left:4px" onclick="focusComment('commentInput2')">
+            <i class="far fa-comment"></i>
+          </button>
+          <button class="action-btn" onclick="showToast('Link copied! 🔗')">
+            <i class="far fa-paper-plane"></i>
+          </button>
+          <div class="actions-spacer"></div>
+          <button class="action-btn save" onclick="showToast('Saved ✓')">
+            <i class="far fa-bookmark"></i>
+          </button>
+        </div>
+        <div class="post-caption">
+          <strong>ramcharanchari.edit</strong>&nbsp; New kinetic typography drop 🔤⚡ This style is dominating 2025. Want one for your page? DM NOW.
+          <span class="tag">#KineticTypography #MotionDesign #Reels #Trending</span>
+        </div>
+        <div class="comments-preview">
+          <div class="comment-item">
+            <div class="comment-avatar">K</div>
+            <div class="comment-text"><strong>kiran.creates</strong> The transitions are too smooth bhai 🤩</div>
+          </div>
+        </div>
+        <div class="comment-input-row">
+          <div class="comment-avatar-sm">
+            <img src="https://ui-avatars.com/api/?name=U&background=242430&color=C9A84C&bold=true&size=50" alt="">
+          </div>
+          <input class="comment-input" id="commentInput2" placeholder="Add a comment…">
+          <button class="comment-send" onclick="sendComment('commentInput2','comments2')">Post</button>
+        </div>
+        <div class="post-time">1 DAY AGO</div>
+      </div>
+
+      <!-- POST 3 -->
+      <div class="post" style="margin-top:6px">
+        <div class="post-header">
+          <div class="post-avatar">
+            <img src="https://ui-avatars.com/api/?name=RC&background=C9A84C&color=000&bold=true&size=80" style="width:100%;height:100%;border-radius:50%;object-fit:cover" alt="">
+          </div>
+          <div class="post-meta">
+            <div class="post-user">ramcharanchari.edit</div>
+            <div class="post-location">🎁 GIVEAWAY ACTIVE</div>
+          </div>
+          <i class="fas fa-ellipsis-h post-more"></i>
+        </div>
+        <div class="post-media post-3">
+          <div class="post-media-inner">
+            <div class="post-placeholder">
+              <i class="fas fa-gift"></i>
+              <span>EDITING ASSETS GIVEAWAY</span>
+            </div>
+          </div>
+          <div class="post-overlay">
+            <span style="font-size:11px;color:rgba(255,255,255,0.7);letter-spacing:1px">TAP TO ENTER</span>
+          </div>
+        </div>
+        <div class="post-actions">
+          <button class="action-btn" onclick="toggleLike(this,'likes3')">
+            <i class="far fa-heart"></i>
+          </button>
+          <span id="likes3" style="font-size:13px;color:var(--text-secondary)">3.1K</span>
+          <button class="action-btn" style="margin-left:4px" onclick="focusComment('commentInput3')">
+            <i class="far fa-comment"></i>
+          </button>
+          <button class="action-btn" onclick="showToast('Link copied! 🔗')">
+            <i class="far fa-paper-plane"></i>
+          </button>
+          <div class="actions-spacer"></div>
+          <button class="action-btn save" onclick="showToast('Saved ✓')">
+            <i class="far fa-bookmark"></i>
+          </button>
+        </div>
+        <div class="post-caption">
+          <strong>ramcharanchari.edit</strong>&nbsp; 🎁 BIG GIVEAWAY — 1K Followers Special! Free editing preset pack + tutorial course for 3 winners. Follow · Like · Comment "EDIT" to enter! 🔥
+          <span class="tag">#Giveaway #EditingFree #CreativeHub #1KFollowers</span>
+        </div>
+        <div class="comments-preview">
+          <div class="comment-item">
+            <div class="comment-avatar">M</div>
+            <div class="comment-text"><strong>meghana.films</strong> EDIT!! please pick me 🙏🔥</div>
+          </div>
+          <div class="comment-item">
+            <div class="comment-avatar">R</div>
+            <div class="comment-text"><strong>ravi.pixel</strong> EDIT 🎬 been waiting for this!</div>
+          </div>
+        </div>
+        <div class="comment-input-row">
+          <div class="comment-avatar-sm">
+            <img src="https://ui-avatars.com/api/?name=U&background=242430&color=C9A84C&bold=true&size=50" alt="">
+          </div>
+          <input class="comment-input" id="commentInput3" placeholder="Type EDIT to enter…">
+          <button class="comment-send" onclick="sendComment('commentInput3','comments3')">Post</button>
+        </div>
+        <div class="post-time">3 DAYS AGO</div>
+      </div>
+
+    </div><!-- /feed -->
+
+    <!-- Profile Tab (hidden by default) -->
+    <div id="profileTab" style="position:absolute;inset:50px 0 60px 0;overflow-y:auto;background:var(--dark1);z-index:20;display:none">
+      <div class="profile-tab-hero">
+        <div class="profile-tab-avatar">
+          <img id="profileTabImg" src="https://ui-avatars.com/api/?name=RC&background=C9A84C&color=000&bold=true&size=200" alt="">
+        </div>
+        <div class="profile-tab-name">Ramcharan Chari</div>
+        <div class="profile-tab-handle">@ramcharanchari.edit · Andhra Pradesh, IN</div>
+        <div class="profile-tab-bio">Professional Video Editor · Motion Designer · Creative Consultant<br>Available for Reels, Fan Edits & Brand Promos 🎬</div>
+      </div>
+      <div class="section-label"><span>Services</span><div class="section-line"></div></div>
+      <div class="services-grid">
+        <div class="service-card" onclick="openChat()">
+          <i class="fas fa-film"></i>
+          <h4>Reel Editing</h4>
+          <p>Cinematic Instagram Reels & YouTube Shorts</p>
+        </div>
+        <div class="service-card" onclick="openChat()">
+          <i class="fas fa-text-height"></i>
+          <h4>Typography</h4>
+          <p>Kinetic motion text for trending content</p>
+        </div>
+        <div class="service-card" onclick="openChat()">
+          <i class="fas fa-image"></i>
+          <h4>Poster Design</h4>
+          <p>Promotional & fan art creatives</p>
+        </div>
+        <div class="service-card" onclick="openChat()">
+          <i class="fas fa-wand-magic-sparkles"></i>
+          <h4>Fan Edits</h4>
+          <p>Movie, celeb & sports edits on demand</p>
+        </div>
+      </div>
+      <div class="section-label"><span>Skills</span><div class="section-line"></div></div>
+      <div class="skills-row">
+        <span class="skill-chip">CapCut</span>
+        <span class="skill-chip">Alight Motion</span>
+        <span class="skill-chip">After Effects</span>
+        <span class="skill-chip">Photoshop</span>
+        <span class="skill-chip">VN Editor</span>
+        <span class="skill-chip">Color Grading</span>
+        <span class="skill-chip">Motion Graphics</span>
+        <span class="skill-chip">Reels Strategy</span>
+      </div>
+      <div style="height:20px"></div>
+    </div>
+
+    <!-- Float Button -->
+    <button class="float-cta" onclick="openChat()">
+      <i class="fas fa-pen-nib"></i> Message for Edit
+    </button>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+      <div class="nav-item active" id="navHome" onclick="switchNav('home')">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </div>
+      <div class="nav-item" id="navSearch" onclick="switchNav('search')">
+        <i class="fas fa-compass"></i>
+        <span>Explore</span>
+      </div>
+      <div class="nav-item" id="navMsg" onclick="openChat()">
+        <i class="fas fa-paper-plane"></i>
+        <span>Message</span>
+      </div>
+      <div class="nav-item" id="navProfile" onclick="switchNav('profile')">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </div>
+    </div>
+
+    <!-- Chat Overlay -->
+    <div class="chat-overlay" id="chatOverlay">
+      <div class="chat-box">
+        <div class="chat-handle"></div>
+        <div class="chat-header">
+          <div class="chat-avatar" id="chatAvatar">
+            <img id="chatAvatarImg" src="https://ui-avatars.com/api/?name=RC&background=C9A84C&color=000&bold=true&size=80" style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="">
+          </div>
+          <div>
+            <div class="chat-name">Ramcharan Chari</div>
+            <div class="chat-status">Online now</div>
+          </div>
+          <button class="chat-close" onclick="closeChat()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg received">👋 Hey! I'm Ramcharan. What kind of edit are you looking for?</div>
+          <div class="msg-time">Just now</div>
+          <div class="msg received">Feel free to share references or describe your vision — I'll make it 🔥</div>
+          <div class="msg-time">Just now</div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chatInput" placeholder="Describe your edit request…" onkeydown="if(event.key==='Enter')sendMessage()">
+          <button class="chat-send" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+  </div><!-- /mainScreen -->
+
+</div><!-- /phone-shell -->
+
+<script>
+  // ── LOGIN ──
+  let userData = { name: 'User', location: '', photo: null };
+
+  document.getElementById('photoInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      userData.photo = ev.target.result;
+      const preview = document.getElementById('uploadPreview');
+      const icon = document.getElementById('uploadIcon');
+      preview.src = ev.target.result;
+      preview.style.display = 'block';
+      icon.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function handleLogin() {
+    const name = document.getElementById('loginName').value.trim();
+    const location = document.getElementById('loginLocation').value.trim();
+    if (!name) { shakeInput('loginName'); return; }
+    if (!location) { shakeInput('loginLocation'); return; }
+
+    userData.name = name;
+    userData.location = location;
+
+    // Update avatars
+    const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const avatarUrl = userData.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(initials)}&background=242430&color=C9A84C&bold=true&size=200`;
+
+    document.getElementById('commentUserAvatar').src = avatarUrl;
+    if (userData.photo) {
+      document.getElementById('profileTabImg').src = userData.photo;
+    }
+
+    // Show location on profile
+    document.querySelector('.profile-tab-handle').textContent = `@ramcharanchari.edit · ${location}`;
+
+    // Switch screen
+    document.getElementById('loginScreen').classList.remove('active');
+    document.getElementById('mainScreen').classList.add('active');
+  }
+
+  function shakeInput(id) {
+    const el = document.getElementById(id);
+    el.style.borderColor = '#E84040';
+    el.animate([
+      {transform:'translateX(0)'},{transform:'translateX(-6px)'},
+      {transform:'translateX(6px)'},{transform:'translateX(0)'}
+    ], {duration:300});
+    setTimeout(()=>el.style.borderColor='',1000);
+  }
+
+  // ── LIKE ──
+  function toggleLike(btn, countId) {
+    const icon = btn.querySelector('i');
+    const countEl = document.getElementById(countId);
+    let count = parseCount(countEl.textContent);
+
+    if (icon.classList.contains('far')) {
+      icon.classList.replace('far', 'fas');
+      btn.classList.add('liked');
+      count++;
+      btn.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:300});
+    } else {
+      icon.classList.replace('fas', 'far');
+      btn.classList.remove('liked');
+      count--;
+    }
+    countEl.textContent = formatCount(count);
+  }
+
+  function parseCount(s) {
+    if (s.includes('K')) return Math.round(parseFloat(s)*1000);
+    return parseInt(s)||0;
+  }
+  function formatCount(n) {
+    if (n >= 1000) return (n/1000).toFixed(1).replace('.0','')+'K';
+    return n.toString();
+  }
+
+  // ── COMMENTS ──
+  function focusComment(id) {
+    document.getElementById(id).focus();
+    document.getElementById(id).scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function sendComment(inputId) {
+    const input = document.getElementById(inputId);
+    const text = input.value.trim();
+    if (!text) return;
+    const name = userData.name || 'You';
+    const initials = name[0].toUpperCase();
+    const post = input.closest('.post');
+    const preview = post.querySelector('.comments-preview');
+
+    const item = document.createElement('div');
+    item.className = 'comment-item';
+    item.innerHTML = `<div class="comment-avatar" style="background:var(--gold);color:#000">${initials}</div>
+      <div class="comment-text"><strong>${name.toLowerCase().replace(' ','_')}</strong> ${text}</div>`;
+
+    preview.appendChild(item);
+    input.value = '';
+    item.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  // ── CHAT ──
+  function openChat() {
+    document.getElementById('chatOverlay').classList.add('open');
+    setTimeout(()=>document.getElementById('chatInput').focus(),300);
+  }
+
+  function closeChat() {
+    document.getElementById('chatOverlay').classList.remove('open');
+  }
+
+  const botReplies = [
+    "Got it! I'll start working on your edit right away 🔥",
+    "Sounds amazing! Drop references or mood board if you have any 📸",
+    "Sure! What's the vibe — cinematic, trending, or clean minimal?",
+    "Perfect! I can deliver that within 24–48 hours ⚡ What's your deadline?",
+    "Love the concept! I'll make it premium 🎬✨",
+    "DM me on Instagram @ramcharanchari.edit for faster delivery 🚀"
+  ];
+  let replyIndex = 0;
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const msgs = document.getElementById('chatMessages');
+
+    // User msg
+    const userMsg = document.createElement('div');
+    userMsg.className = 'msg sent';
+    userMsg.textContent = text;
+    msgs.appendChild(userMsg);
+    const t1 = document.createElement('div');
+    t1.className = 'msg-time right';
+    t1.textContent = 'Just now';
+    msgs.appendChild(t1);
+    input.value = '';
+    msgs.scrollTop = msgs.scrollHeight;
+
+    // Bot reply
+    setTimeout(() => {
+      const reply = document.createElement('div');
+      reply.className = 'msg received';
+      reply.textContent = botReplies[replyIndex % botReplies.length];
+      replyIndex++;
+      msgs.appendChild(reply);
+      const t2 = document.createElement('div');
+      t2.className = 'msg-time';
+      t2.textContent = 'Just now';
+      msgs.appendChild(t2);
+      msgs.scrollTop = msgs.scrollHeight;
+    }, 900);
+  }
+
+  // ── NAV ──
+  function switchNav(tab) {
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    const profileTab = document.getElementById('profileTab');
+    const feed = document.getElementById('homeFeed');
+    const floatBtn = document.querySelector('.float-cta');
+
+    if (tab === 'home') {
+      document.getElementById('navHome').classList.add('active');
+      profileTab.style.display = 'none';
+      feed.style.display = 'block';
+      floatBtn.style.display = 'flex';
+    } else if (tab === 'profile') {
+      document.getElementById('navProfile').classList.add('active');
+      profileTab.style.display = 'block';
+      feed.style.display = 'none';
+      floatBtn.style.display = 'none';
+    } else if (tab === 'search') {
+      document.getElementById('navSearch').classList.add('active');
+      showToast('Explore feature coming soon ✨');
+    }
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2200);
+  }
+
+  // Close chat on overlay click
+  document.getElementById('chatOverlay').addEventListener('click', function(e){
+    if (e.target === this) closeChat();
+  });
+</script>
+</body>
+</html>
